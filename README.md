@@ -1,110 +1,37 @@
-# Build Logger 🛠️📊
+# Build Logger AI <img src="https://github.com/user-attachments/assets/671fc71c-3d65-4a2b-afca-8157b6bb2651" alt="Icon" width="20" height="20" style="border-radius: 50%;">  
 
-A Visual Studio Code extension that tracks build failures, collects contextual information, and provides insightful analytics through an interactive dashboard.
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/70488be6-5b5c-4d4e-9329-b6f3becb0d11" alt="Image" style="width:50%; height:auto;">
+</p>  
 
+[![Java Version](https://img.shields.io/badge/Java-17%2B-blue?style=flat-square)](https://www.java.com/)  
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2%2B-brightgreen?style=flat-square)](https://spring.io/projects/spring-boot)  
+[![React](https://img.shields.io/badge/Frontend-React-61DAFB?style=flat-square)](https://reactjs.org/)  
+[![Build Status](https://img.shields.io/badge/Build-Passing-pink?style=flat-square)](https://github.com/shantanu2002git/Build-Logger-AI/actions)  
 
-
-## Features 🚀
-
-- **Build Failure Tracking**: Automatically logs failed builds with context
-- **Smart Dashboard**: Visual analytics of build failures with:
-  - Developer-specific statistics
-  - Branch-wise failure distribution
-  - Common error patterns
-  - Command execution history
-- **Git Integration**: Auto-detects:
-  - Current branch
-  - Developer name (from git config or system)
-- **Export Capabilities**: Save logs as JSON for further analysis
-- **Safety Features**:
-  - Log rotation (keeps last 1000 entries)
-  - Error message sanitization
-  - Command injection protection
-
-## Installation 📦
-
-1. Open **VS Code**
-2. Copy and run the following commands in your terminal:
-   ```bash
-   vsce package
-   code --install-extension build-logger-1.0.0.vsix
-   ```
-3. Reload VS Code when prompted
-
-## Usage 🖱️
-
-### Track Builds
-1. Open your project in VS Code
-2. Open command palette (`Ctrl+Shift+P`)
-3. Select **"Track Builds"**
-4. Watch real-time build output in dedicated terminal
-5. Power BI integration via firebase 
-
-### View Dashboard
-1. After at least one failed build:
-2. Open command palette (`Ctrl+Shift+P`)
-3. Select **"Show Build Dashboard"**
-4. Explore failure statistics and patterns
-
-### Key Commands
-| Command                | Shortcut  | Description                     |
-|------------------------|-----------|---------------------------------|
-| Track Builds           | `Ctrl+Alt+B` | Start monitoring build process |
-| Show Build Dashboard   | `Ctrl+Alt+D` | Open analytics dashboard with AI Intgration |
-
-## Configuration ⚙️
-
-Add to your VS Code `settings.json`:
-```json
-{
-  "build-logger.buildCommand": "npm run build",
-  "build-logger.logFilePath": "logs/build_errors.json"
-}
-```
-
-**Options**:
-- `buildCommand`: Custom build command (default: `npm run build`)
-- `logFilePath`: Relative path for log storage (default: `build_logs.json`)
-
-> **Security Note**: Build commands are validated to prevent injection attacks
-
-## Development 🛠️
-
-### Requirements
-- Node.js 16+
-- VS Code 1.75+
-
-### Setup
-```bash
-git clone https://github.com/KeshavKumarCG/VS-Extension-.git
-cd VS-Extension-
-npm install
-```
-
-### Build & Test
-| Command               | Description                          |
-|-----------------------|--------------------------------------|
-| `npm run build`       | Compile production build            |
-| `npm run watch`       | Start development watch mode        |
-| `npm test`            | Run test suite                      |
-| `npm run package`     | Create VSIX package for distribution|
-
-## Contributing 🤝
-
-We welcome contributions! Please follow these steps:
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes
-4. Push to branch
-5. Open a Pull Request
-
+A simple AI-powered build logging system that helps track and monitor project builds efficiently. It provides real-time logging, summary reports, and basic analytics to understand build trends.  
 
 ---
 
-**Happy Coding!** 🎉  
+## Features ✨
+- Track build status in real-time  
+- Log build details automatically  
+- Generate summary reports  
+- Basic analytics for build trends  
 
-*Maintained by [Keshav Kumar](https://github.com/KeshavKumarCG)*  
-*Maintained by [Harshdeep Singh](https://github.com/HarshdeepSinghCG)*  
-*Maintained by [Gursimran Kaur](https://github.com/GursimranKaur1112)*  
-*Maintained by [Anushka Soni](https://github.com/anushkasoniCG)*  
-*Maintained by [Shantanu Sahoo](https://github.com/Cgshantanu)*  
+---
+
+## Tech Stack 🛠️
+- **Backend**: Spring Boot (Java)  
+- **Frontend**: React  
+- **Database**: H2 (Dev), PostgreSQL (Prod)  
+- **Build Tool**: Maven  
+
+---
+
+## Installation & Setup ⚙️  
+
+1. **Clone the repository**  
+   ```bash
+   git clone https://github.com/shantanu2002git/Build-Logger-AI.git
+   cd Build-Logger-AI
