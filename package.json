@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "build-logger",
+  "displayName": "Build Logger",
+  "description": "Logs build failures and provides analysis.",
+  "version": "1.0.0",
+  "publisher": "InternNetExplorers",
+  "engines": {
+    "vscode": "^1.98.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "icon": "icon.png",
+  "main": "./dist/extension.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KeshavKumarCG/VS-Extension-.git"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "build-logger.trackBuilds",
+        "title": "Track Builds",
+        "category": "Build Logger"
+      },
+      {
+        "command": "build-logger.showDashboard",
+        "title": "Show Build Dashboard",
+        "category": "Build Logger"
+      },
+      {
+        "command": "build-logger.exportLogs",
+        "title": "Export Build Logs",
+        "category": "Build Logger"
+      }
+    ],
+    "menus": {
+      "statusBar/item": [
+        {
+          "command": "build-logger.showDashboard",
+          "when": "false",
+          "group": "navigation"
+        }
+      ]
+    },
+    "activationEvents": [
+      "onCommand:build-logger.trackBuilds",
+      "onCommand:build-logger.showDashboard",
+      "onCommand:build-logger.exportLogs",
+      "onCommand:build-logger.analyzeWithAI",
+      "onStartupFinished"
+    ],
+    "keybindings": [
+      {
+        "command": "build-logger.trackBuilds",
+        "key": "ctrl+alt+b",
+        "macos": "ctrl+alt+b"
+      },
+      {
+        "command": "build-logger.showDashboard",
+        "key": "ctrl+alt+d",
+        "macos": "ctrl+alt+d"
+      }
+    ],
+    "configuration": {
+      "title": "Build Logger",
+      "properties": {
+        "build-logger.buildCommand": {
+          "type": "string",
+          "default": "npm run build",
+          "description": "The build command to execute"
+        },
+        "build-logger.logFilePath": {
+          "type": "string",
+          "default": "build_logs.json",
+          "description": "Relative path for storing build logs"
+        },
+        "build-logger.geminiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Google Gemini API key for AI analysis features"
+        },
+        "build-logger.enableAIAnalysis": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable AI analysis of build failures using Ollama"
+        },
+        "build-logger.ollamaModel": {
+          "type": "string",
+          "default": "llama2",
+          "description": "Ollama model to use for AI analysis",
+          "enum": [
+            "llama2",
+            "codellama",
+            "mistral",
+            "phi",
+            "gemma"
+          ],
+          "enumDescriptions": [
+            "Llama 2 - General purpose model",
+            "Code Llama - Specialized for code analysis",
+            "Mistral - Good balance of performance and quality",
+            "Phi - Fast, lightweight model",
+            "Gemma - Google's lightweight model"
+          ]
+        },
+        "build-logger.firebaseConfig.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Firebase API Key"
+        },
+        "build-logger.firebaseConfig.authDomain": {
+          "type": "string",
+          "default": "",
+          "description": "Firebase Auth Domain"
+        },
+        "build-logger.firebaseConfig.projectId": {
+          "type": "string",
+          "default": "",
+          "description": "Firebase Project ID"
+        },
+        "build-logger.firebaseConfig.storageBucket": {
+          "type": "string",
+          "default": "",
+          "description": "Firebase Storage Bucket"
+        },
+        "build-logger.firebaseConfig.messagingSenderId": {
+          "type": "string",
+          "default": "",
+          "description": "Firebase Messaging Sender ID"
+        },
+        "build-logger.firebaseConfig.appId": {
+          "type": "string",
+          "default": "",
+          "description": "Firebase App ID"
+        },
+        "build-logger.enableFirebaseLogging": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable logging build failures to Firebase"
+        },
+        "build-logger.firebaseConfig.measurementId": {
+          "type": "string",
+          "default": "",
+          "description": "Firebase Measurement ID"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test",
+    "prebuild": "npx rimraf dist && mkdir dist",
+    "build": "npm run prebuild && tsc && node esbuild.js",
+    "watch:esbuild": "node esbuild.js --watch",
+    "debug": "npm run compile && code --extensionDevelopmentPath=."
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "20.x",
+    "@types/vscode": "^1.98.0",
+    "@typescript-eslint/eslint-plugin": "^8.28.0",
+    "@typescript-eslint/parser": "^8.28.0",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.4.1",
+    "esbuild": "^0.25.1",
+    "eslint": "^9.23.0",
+    "npm-run-all": "^4.1.5",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.8.2"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.0",
+    "axios": "^1.8.4",
+    "firebase": "^11.6.0",
+    "firebase-admin": "^13.4.0"
+  }
+}
